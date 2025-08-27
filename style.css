@@ -1,0 +1,100 @@
+:root{
+  --bg:#f6f8fb;
+  --text:#111;
+  --muted:#6b7280;
+  --card:#fff;
+  --primary:#5e90c7;
+  --primary-border:#3d6ea8;
+}
+
+*{ box-sizing:border-box; }
+
+html,body{
+  height:100%;
+}
+
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color:var(--text);
+  background: var(--bg);
+  display:grid;
+  place-content:center;     /* מרכז את התוכן אנכית/אופקית */
+  padding:32px;
+}
+
+/* כותרות וטקסט */
+h1{
+  margin:0 0 8px;
+  font-size:clamp(20px, 3.5vw, 28px);
+  text-align:center;
+}
+p{
+  margin:0 0 16px;
+  text-align:center;
+  color:var(--muted);
+}
+
+/* ניישר/נגביל רוחב של כל הרכיבים המרכזיים */
+h1, p, #bigStringInput, #smallStringInput, #countBtn{
+  max-width:520px;
+  width:min(92vw, 520px);
+  margin-left:auto;
+  margin-right:auto;
+}
+
+/* שדות קלט */
+#bigStringInput,
+#smallStringInput{
+  display:block;
+  padding:12px 14px;
+  margin-top:10px;
+  border:2px solid var(--primary-border);
+  background:var(--primary);
+  border-radius:8px;
+  font-size:16px;
+  color:#000;
+  outline:none;
+  transition: box-shadow .15s ease, transform .05s ease;
+}
+
+#bigStringInput::placeholder,
+#smallStringInput::placeholder{
+  color:#e9eef6;
+}
+
+/* פוקוס נחמד */
+#bigStringInput:focus,
+#smallStringInput:focus{
+  box-shadow:0 0 0 4px rgba(62,110,168,.18);
+}
+
+/* הכפתור */
+#countBtn{
+  display:block;
+  margin-top:14px;
+  padding:14px 16px;
+  border:2px solid var(--primary-border);
+  background:var(--primary);
+  color:#000;
+  font-weight:700;
+  font-size:18px;
+  border-radius:10px;
+  cursor:pointer;
+  transition: transform .05s ease, box-shadow .15s ease;
+}
+
+#countBtn:hover{
+  box-shadow:0 6px 20px rgba(0,0,0,.08);
+}
+
+#countBtn:active{
+  transform: translateY(1px);
+}
+
+/* מצב כהה (אופציונלי) לפי העדפת מערכת */
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f172a;
+    --text:#e5e7eb;
+    --muted:#9c
